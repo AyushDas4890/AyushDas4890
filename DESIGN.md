@@ -1,37 +1,30 @@
 # Profile design
 
-**Intent.** Someone landing here should see real, working products within one scroll, and be able to open them.
+**Intent.** Someone landing here should see real, working products straight away, want to touch them, and be able to open them.
 
 ## Approaches considered
 
-- **Restyle the old diagram page.** Quick, but the work stayed below two essays and every panel looked alike.
-- **Text only.** Fast and readable, but hides the strongest evidence: the products themselves.
-- **Work first, with real screenshots (chosen).** Matches the portfolio site and needs new images when a product changes.
+- **Flat and editorial.** Clear, but felt too simple.
+- **Abstract 3D shapes.** Attractive, but says nothing about the work.
+- **Real products in a 3D world (chosen).** Every screen, page and pill is a real screenshot mounted on a solid object. Costs about 8 MB of animation.
 
 ## Rules
 
-- Work comes first. No essay above the first project.
-- Pictures are real product screenshots, cropped until they read at half width.
-- Anything that must be read is Markdown, not text inside an image. The header is the exception, and its alt text says the same thing.
-- Every number appears in that project's own README. A flattering number is shown with its weak side (MetroSched, C4Future).
-- The header is the only thing that moves, and it stops for `prefers-reduced-motion`.
-- No third-party stats cards or badge services. They fail visibly when rate limited.
+- Work comes first, and every picture leads somewhere when clicked.
+- Anything that must be read is Markdown, not text inside an image.
+- Every number appears in that project's own README, with its weak side next to it.
+- Motion explains something or stays small. Each loop has a still version for `prefers-reduced-motion`.
+- No third-party stats cards or badge services.
 
 ## Look
 
-Taken from the portfolio site: Archivo Expanded Black for the name, Instrument Serif for the line under it, JetBrains Mono for cursor labels. All three are under the SIL Open Font License and are converted to outlines, since GitHub blocks web fonts in SVGs.
+One world: chunky rounded blocks, soft light, solid colours. The name is coral `#ff4a22`. Each project has its own ground colour: peach, lilac, mustard, deep teal and blue. The four agents keep their colours everywhere: planner coral, searcher green, critic amber, writer blue.
 
-| Role | Light | Dark |
-|:--|:--|:--|
-| Ink | `#070708` | `#f1f0ec` |
-| Accent | `#ff5a36` | `#ff5a36` |
-| Rule | `#d1d1cd` | `#30343b` |
-
-The four agent colours (`#ff5a36`, `#2fbf7a`, `#f5b417`, `#7aa2ff`) belong to the cursors only.
+Typefaces are Archivo and JetBrains Mono, both under the SIL Open Font License.
 
 ## Files
 
-- `assets/header-light.svg`, `assets/header-dark.svg`: 1280 wide, transparent, swapped with `<picture>`.
-- `assets/relay.jpg`: 1600 x 822, from the live site, December 2026.
-- `assets/{dynamic-island,pocketforge,metrosched,research-assistant}.jpg`: 1200 x 750, from each repo's own screenshots.
+- `assets/*.webp`: looping renders, with `*-still.webp` versions. `header-*` and `key-*` have light and dark versions.
+- `docs/`: the live scene, served by GitHub Pages. `docs/app.js` is built from `scene/`.
+- `scene/`: source for the live scene and the renders (three.js, Chrome and ffmpeg).
 - `mainframe-hero/` is a separate web app and isn't used by the README.
