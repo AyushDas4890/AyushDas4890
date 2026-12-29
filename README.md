@@ -1,122 +1,73 @@
-<!--
-THESIS: The profile renders as the thing Ayush actually builds — a multi-agent system — and now it *runs*. Every visual is a hand-authored animated SVG whose motion explains a real technical idea, not decoration.
-OWN-WORLD: obsidian #07070F ground, electric blue #60A5FA, gold/amber #F59E0B signal accent; mono for system text, heavy tracked sans for the wordmark.
-MOTION: one-shot entrances (boot, track-in, draw-on, odometer roll) + quiet ambient loops (flowing edges, breathing nodes, marquee, waveform). Every entrance settles on a fully legible frame; every SVG honors prefers-reduced-motion.
-STORY: living agent graph → three-layer thesis → a packet actually running the critic loop → four project cards that each animate their key idea → stack marquee → typed sign-off.
-FINISH: static README; every SVG validated with xmllint and frame-checked in headless Chromium; motion system documented in DESIGN.md.
--->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" alt="Ayush Das. I build AI agents, ML models and the apps around them." width="100%">
+</picture>
 
-<div align="center">
+[**Portfolio**](https://portfolio-website-zeta-topaz-84.vercel.app/) &nbsp;·&nbsp; [**Résumé**](https://portfolio-website-zeta-topaz-84.vercel.app/Ayush_Das_CV.pdf) &nbsp;·&nbsp; [**LinkedIn**](https://www.linkedin.com/in/ayushdas4890) &nbsp;·&nbsp; [**Email**](mailto:das.ayush4890@gmail.com)
 
-<img src="assets/hero.svg" alt="Ayush Das — AI & Machine Learning Engineer" width="100%">
+I'm a Computer Science student in Jalandhar, India. I like taking a model or an agent all the way to something you can open and use, and being honest about how well it works.
 
-<br>
+## Selected work
 
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-07070F?style=for-the-badge&labelColor=07070F&color=60A5FA)](https://portfolio-website-zeta-topaz-84.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-07070F?style=for-the-badge&labelColor=07070F&color=60A5FA)](https://linkedin.com/in/ayushdas4890)
-[![Email](https://img.shields.io/badge/EMAIL-07070F?style=for-the-badge&labelColor=07070F&color=F59E0B)](mailto:ayushdas4890@gmail.com)
+<a href="https://relayhq.pages.dev"><img src="assets/relay.jpg" alt="Relay: a team channel with a task list beside it and the Relay robot sitting on top of the window" width="100%"></a>
 
-</div>
+### [Relay](https://github.com/AyushDas4890/R-E-L-A-Y)
 
-<br>
+Team chat, docs, tasks and a calendar in one place, with a bot that runs reminders and recaps. Messages travel over WebSockets, and huddles connect people directly for voice, video and screen sharing.
 
-I build **autonomous agent systems** — the kind that plan, retrieve, critique their own output, and recover from being wrong. Most of my work starts as a paper and ends as something with a URL you can open right now. Below is how I think about the problem, then the systems themselves.
+React, Node, WebRTC, Supabase &nbsp;·&nbsp; [**Open Relay**](https://relayhq.pages.dev) &nbsp;·&nbsp; [Code](https://github.com/AyushDas4890/R-E-L-A-Y)
 
-<br>
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/AyushDas4890/Dynamic_Island_for_Windows"><img src="assets/dynamic-island.jpg" alt="Dynamic Island for Windows showing a song, and an expanded panel following a Claude Code session" width="100%"></a>
+<h3>Dynamic Island for Windows</h3>
+<p>A small pill at the top of your screen that opens for music, timers, notifications and Claude Code sessions. One file to download, nothing to install.</p>
+<p>C#, .NET 8, WPF</p>
+<p><a href="https://github.com/AyushDas4890/Dynamic_Island_for_Windows/releases/latest"><b>Download</b></a> &nbsp;·&nbsp; <a href="https://github.com/AyushDas4890/Dynamic_Island_for_Windows">Code</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/AyushDas4890/PocketForge"><img src="assets/pocketforge.jpg" alt="An illustrated ebook made with PocketForge: the cover and two inside pages" width="100%"></a>
+<h3>PocketForge</h3>
+<p>Coding agents that research, write and illustrate a finished ebook. Every statistic must trace back to a saved source. The example book has 45 pages and 49 endnotes.</p>
+<p>Claude Code plugin, Node, Python</p>
+<p><a href="https://github.com/AyushDas4890/PocketForge"><b>See an example and the code</b></a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/AyushDas4890/metrosched"><img src="assets/metrosched.jpg" alt="MetroSched's plan for tonight, sorting trains into service, standby and maintenance" width="100%"></a>
+<h3>MetroSched</h3>
+<p>Decides which metro trains run tomorrow and gives a plain reason for each. Its fault model, trained on real sensor data, scores 0.975 ROC AUC and catches 2 of the 4 recorded failures.</p>
+<p>OR-Tools, scikit-learn, FastAPI, Next.js</p>
+<p><a href="https://github.com/AyushDas4890/metrosched"><b>Code</b></a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/AyushDas4890/AI-Research-Assistant-Pipeline"><img src="assets/research-assistant.jpg" alt="A research report written by the AI Research Assistant" width="100%"></a>
+<h3>AI Research Assistant</h3>
+<p>Five agents plan, search, read, critique and write a sourced report. If the critic finds a gap, it sends the work back for another search, up to twice.</p>
+<p>LangGraph, OpenAI, ChromaDB, FastAPI</p>
+<p><a href="https://ayushdas4890-ai-research-assistant-pipeline-app-1sjuvf.streamlit.app/"><b>Try it</b></a> &nbsp;·&nbsp; <a href="https://github.com/AyushDas4890/AI-Research-Assistant-Pipeline">Code</a></p>
+</td>
+</tr>
+</table>
 
-<img src="assets/section-01.svg" alt="01 — The problem I keep solving: a single LLM call is a guess" width="100%">
+## More work
 
-A single LLM call is a guess. It cannot tell you how confident it is, cannot go find what it's missing, and cannot notice it answered the wrong question. Every system here is an answer to that: **give the model a loop, an external memory, and something that grades it.**
+- **[Cancer TF Atlas](https://github.com/AyushDas4890/cancer-tf-dashboard)** finds the genes that separate five cancer types, with 98.76% accuracy on an 801-patient dataset. [Explore it in 3D](https://cancer-tf-dashboard.vercel.app)
+- **[C4Future](https://github.com/AyushDas4890/Carbon_Footprint_Generator)** estimates a product's carbon footprint and shows how sure it is. It ranks unseen products well (Spearman 0.82), while exact amounts are still rough (R² 0.29). [Try it](https://ad074890-c4future.hf.space)
+- **[Legal Conflict Resolver](https://github.com/AyushDas4890/Legal-Conflict-Resolver)** compares two legal documents and highlights the clauses that contradict each other. [Try it](https://website-orpin-chi-25.vercel.app)
+- **[OpenCV](https://github.com/opencv/opencv/pull/29299)** merged my documentation fixes across nine tutorial files.
 
-<img src="assets/layers.svg" alt="Three layers — orchestration as a cyclic graph, retrieval as nearest-neighbour search over vector memory, verification as a prediction with a calibrated interval" width="100%">
+The research assistant and C4Future run on free hosting, so they may take a minute to wake up.
 
-| Layer | How I build it |
-|:--|:--|
-| **Orchestration** | Cyclic graphs over linear chains — agents that route, retry, and terminate on a condition rather than running a fixed sequence |
-| **Retrieval** | Vector search as working memory, not a lookup table — episodic context scoped per run, semantic context that survives across them |
-| **Verification** | Self-critique as an explicit node, conformal intervals, SHAP and cross-attention attributions — a model that shows its reasoning is auditable |
+## Tools I use
 
-<br>
+- **Agents and retrieval:** LangGraph, LangChain, MCP, ChromaDB, FAISS
+- **Models:** PyTorch, Hugging Face Transformers, scikit-learn, XGBoost
+- **Apps:** Python, FastAPI, TypeScript, React, Next.js, Docker
 
-<img src="assets/section-02.svg" alt="02 — Topology: how the systems are wired" width="100%">
+## Background
 
-<div align="center">
-<img src="assets/architecture.svg" alt="Agent topology: a packet runs planner → search → read → critic, is sent back along the amber self-critique loop for more evidence, then passes critic and is streamed out by write — all over a dual-layer ChromaDB memory" width="100%">
-</div>
-
-Watch the packet. The critic is the part that matters. A linear `plan → search → write` chain produces confident nonsense when retrieval comes back thin. Making critique a **routing node** instead of a post-processing step means the graph can send itself back for more evidence before it ever writes — the difference between a demo and something you'd let near real work.
-
-<br>
-
-<img src="assets/section-03.svg" alt="03 — Selected work: four systems, four live demos" width="100%">
-
-<a href="https://github.com/AyushDas4890/AI-Research-Assistant-Pipeline"><img src="assets/project-research.svg" alt="AI Research Assistant Pipeline — blocking vs streamed output, 87% lower perceived latency" width="100%"></a>
-
-### [AI Research Assistant Pipeline](https://github.com/AyushDas4890/AI-Research-Assistant-Pipeline)
-
-Five-agent LangGraph system that plans, searches, reads, self-critiques, and writes structured research reports. Dual-layer memory via ChromaDB; results stream to the client over SSE rather than blocking on the full generation, reducing perceived latency by 87%.
-
-**`LangGraph`** **`OpenAI`** **`ChromaDB`** **`FastAPI`** **`Tavily`**
-
-[**→ Open the live demo**](https://ayushdas4890-ai-research-assistant-pipeline-app-1sjuvf.streamlit.app/)
-
-<img src="assets/divider.svg" alt="" width="100%">
-
-<a href="https://github.com/AyushDas4890/Legal-Conflict-Resolver"><img src="assets/project-legal.svg" alt="Legal-Financial Conflict Resolver — clauses aligned across two documents, one contradiction flagged with attention spans" width="100%"></a>
-
-### [Legal-Financial Conflict Resolver](https://github.com/AyushDas4890/Legal-Conflict-Resolver)
-
-Five-phase NLP pipeline that detects contradictions between legal documents. DeBERTa-v3-large for entailment, FAISS for clause alignment, and cross-attention heatmaps so a reviewer can see *which spans* drove the call — explainability being non-optional in a legal context.
-
-**`DeBERTa-v3`** **`HuggingFace`** **`FAISS`** **`spaCy`** **`FastAPI`** **`React`**
-
-[**→ Open the live demo**](https://website-orpin-chi-25.vercel.app)
-
-<img src="assets/divider.svg" alt="" width="100%">
-
-<a href="https://github.com/AyushDas4890/cancer-tf-dashboard"><img src="assets/project-atlas.svg" alt="Cancer TF Discovery Atlas — 19 lineage-specific transcription factors orbiting, HNF1B, GATA3 and NKX2-1 highlighted, 98.76% classifier accuracy" width="100%"></a>
-
-### [Cancer TF Discovery Atlas](https://github.com/AyushDas4890/cancer-tf-dashboard)
-
-Pan-cancer transcription-factor analysis over TCGA RNA-Seq data, surfaced as an interactive 3D dashboard. Identifies 19 lineage-specific transcription factors at **98.76%** classifier accuracy — and independently rediscovers known master regulators (HNF1B, GATA3, NKX2-1), which is the result that says the pipeline is finding biology rather than fitting noise.
-
-**`Next.js`** **`Three.js`** **`scikit-learn`** **`Python`** **`Tailwind`**
-
-[**→ Open the live demo**](https://cancer-tf-dashboard.vercel.app)
-
-<img src="assets/divider.svg" alt="" width="100%">
-
-<a href="https://github.com/AyushDas4890/Carbon_Footprint_Generator"><img src="assets/project-carbon.svg" alt="Carbon Footprint Generator — predictions drawn with conformal intervals beside SHAP attribution bars" width="100%"></a>
-
-### [Carbon Footprint Generator — C4Future](https://github.com/AyushDas4890/Carbon_Footprint_Generator)
-
-Production carbon-accounting platform: XGBoost predictions wrapped in **conformal intervals** (so the output carries a calibrated uncertainty range, not a bare point estimate), a RAG sustainability advisor over real LCA data, an agentic bill-of-materials decomposer, and SHAP attributions on every prediction.
-
-**`Django`** **`XGBoost`** **`LangChain`** **`ChromaDB`** **`OpenAI`** **`Docker`**
-
-[**→ Open the live demo**](https://ad074890-c4future.hf.space)
-
-<br>
-
-<img src="assets/section-04.svg" alt="04 — Stack: tools, sorted by the layer they serve" width="100%">
-
-<img src="assets/stack.svg" alt="Stack by layer, scrolling: orchestration, retrieval, modeling, serving" width="100%">
-
-<div align="center">
-
-**Orchestration** — LangGraph · LangChain · agent routing, tool use, streaming<br>
-**Retrieval** — ChromaDB · FAISS · embedding pipelines, hybrid ranking<br>
-**Modeling** — PyTorch · Transformers · DeBERTa fine-tuning · XGBoost · SHAP<br>
-**Serving** — FastAPI · Django · Streamlit · Docker · Vercel · HF Spaces
-
-</div>
-
-<br>
-
-<img src="assets/footer.svg" alt="Currently building agentic systems — open to collaborating on hard ones" width="100%">
-
-<div align="center">
-
-[**ayushdas4890@gmail.com**](mailto:ayushdas4890@gmail.com) &nbsp;·&nbsp; [**LinkedIn**](https://linkedin.com/in/ayushdas4890) &nbsp;·&nbsp; [**Portfolio**](https://portfolio-website-zeta-topaz-84.vercel.app/)
-
-</div>
+- **B.Tech, Computer Science and Engineering**, Lovely Professional University, since August 2023. CGPA 8.08.
+- **Web Development Intern**, VanillaKart, September to November 2025.
