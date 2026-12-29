@@ -44,12 +44,12 @@ async function main(){
  addEventListener('keydown',e=>{if(e.key==='ArrowRight')show((cur+1)%P.length);if(e.key==='ArrowLeft')show((cur+P.length-1)%P.length)});
  let dist=20;const size=()=>{const w=innerWidth,h=innerHeight;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dist=Math.max(23,10.9/(Math.tan(13*Math.PI/180)*cam.aspect));s.fog.near=dist+2;s.fog.far=dist+16};addEventListener('resize',size);size();show(0);waves.length=0;
  const M=new THREE.Matrix4(),clock=new THREE.Clock(),v3=new THREE.Vector3();
- r.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.033);now+=dt;const T=calm?0:now;
+ r.setAnimationLoop(()=>{const real=Math.min(clock.getDelta(),1),dt=Math.min(real,.033);now+=dt;const T=calm?0:now;
   while(waves[0]&&now-waves[0].t>3)waves.shift();
   for(let n=0;n<N;n++){const o=B[n];let y=.17*Math.sin(T*1.3+o.x*.55+o.z*.5);if(onFloor&&!down){const d=(o.x-at.x)**2+(o.z-at.z)**2;if(d<9)y+=1.05*Math.exp(-d/1.5)}
    for(const w of waves){const u=now-w.t,q=Math.hypot(o.x-w.x,o.z-w.z)-u*8;y+=w.p*Math.exp(-q*q*.7-u*1.3)}
    o.v+=((y-o.y)*130-o.v*15)*dt;o.y+=o.v*dt;M.makeTranslation(o.x,-2.8+o.h+o.y,o.z);F.setMatrixAt(n,M)}F.instanceMatrix.needsUpdate=true;
-  E.forEach((g,i)=>{const t=i===cur?0:-9.5;g.position.y+=(t-g.position.y)*(1-Math.exp(-dt*(i===cur?5:7)));g.visible=g.position.y>-8.5;if(i&&i===cur){g.rotation.y=calm?0:.14*Math.sin(T*.8)+m.x*(Math.abs(m.x)>1?0:.12);g.rotation.x=calm?0:.03*Math.sin(T*.9+1)}});
+  E.forEach((g,i)=>{const t=i===cur?0:-9.5;g.position.y+=(t-g.position.y)*(1-Math.exp(-real*(i===cur?5:7)));g.visible=g.position.y>-8.5;if(i&&i===cur){g.rotation.y=calm?0:.14*Math.sin(T*.8)+m.x*(Math.abs(m.x)>1?0:.12);g.rotation.x=calm?0:.03*Math.sin(T*.9+1)}});
   home.forEach((l,i)=>{const u=l.userData;u.v+=(-u.y*60-u.v*5)*dt;u.y+=u.v*dt;u.a+=(u.w-u.a)*(1-Math.exp(-dt*4));if(Math.abs(u.w-u.a)<.01&&u.w){u.a=u.w=0}l.position.set(u.x,.12+.12*Math.sin(T*1.3-i*.7)+Math.max(u.y,-.3),0);l.rotation.y=u.a});
   const chase=now-seen<2.5&&!down;C.forEach(g=>{const u=g.userData,k=u.i;if(chase){const w=T*1.1+k*1.57;v3.set(fly.x+1.7*Math.cos(w),fly.y+.6+.9*Math.sin(w),1.6+k*.12)}else{const e=cur>0;v3.set((e?[-7.6,-7.2,6.2,6.6][k]:u.x)+.35*Math.sin(T*.9+k*1.7),(e?[1.5,3.5,4.4,1.9][k]:u.y)+.18*Math.sin(T*1.2+k),1)};u.v.addScaledVector(v3.sub(u.p),dt*(26-k*4)).multiplyScalar(Math.exp(-dt*6.5));u.p.addScaledVector(u.v,dt);g.position.copy(u.p);g.rotation.set(-u.v.y*.02,u.v.x*.04,-u.v.x*.025)});
   yaw+=(ty-yaw)*(1-Math.exp(-dt*8));tilt+=(tt-tilt)*(1-Math.exp(-dt*8));const e=.2+tilt,q=yaw+(calm?0:.05*Math.sin(T*.4));cam.position.set(Math.sin(q)*Math.cos(e)*dist,1.4+Math.sin(e)*dist,Math.cos(q)*Math.cos(e)*dist);cam.lookAt(0,innerWidth<innerHeight?.4:1.1,0);r.render(s,cam)});
