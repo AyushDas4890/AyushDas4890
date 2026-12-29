@@ -54,7 +54,7 @@ React, Node, WebRTC, Supabase &nbsp;·&nbsp; [**Open Relay**](https://relayhq.pa
 
 ## More work
 
-- **[Cancer TF Atlas](https://github.com/AyushDas4890/cancer-tf-dashboard)** finds the genes that separate five cancer types, with 98.76% accuracy on an 801-patient dataset. [Explore it in 3D](https://cancer-tf-dashboard.vercel.app)
+- **[Cancer TF Atlas](https://github.com/AyushDas4890/cancer-tf-dashboard)** tells five cancer types apart from gene activity (98.76% accuracy, 801 patients) and shows which genes matter most. [Explore it in 3D](https://cancer-tf-dashboard.vercel.app)
 - **[C4Future](https://github.com/AyushDas4890/Carbon_Footprint_Generator)** estimates a product's carbon footprint and shows how sure it is. It ranks unseen products well (Spearman 0.82), while exact amounts are still rough (R² 0.29). [Try it](https://ad074890-c4future.hf.space)
 - **[Legal Conflict Resolver](https://github.com/AyushDas4890/Legal-Conflict-Resolver)** compares two legal documents and highlights the clauses that contradict each other. [Try it](https://website-orpin-chi-25.vercel.app)
 - **[OpenCV](https://github.com/opencv/opencv/pull/29299)** merged my documentation fixes across nine tutorial files.
